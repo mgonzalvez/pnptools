@@ -79,7 +79,7 @@ Headers: `CATEGORY,TITLE,CREATOR,DESCRIPTION,LINK,IMAGE,TAGS`
 - **Image paths**: relative paths like `images/foo.png` are resolved with `BASE_PATH` prefix for GitHub Pages subdirectory deployment
 - **Category normalization**: `normalizeCategoryLabel()` in `app.js` handles fuzzy matching of category names (e.g. "PnP Tools" / "Utilities" -> "PnP Tools")
 - **Martin's Tools** is reserved - not available in the submission form dropdown
-- **CSS custom properties** used for theming (e.g. `--muted`)
+- **CSS custom properties** used for theming — the canonical Gonzhome token block (see Design standard below)
 - **Theme**: Light/dark preference is stored under `pnptools-theme` and otherwise follows the system setting
 - **Font**: Native system UI stack matching the other Gonzhome tools
 
@@ -121,6 +121,44 @@ Edit the `FEATURED_BY_CATEGORY` object in `app.js`. Each category has an array o
 - CSV is the single source of truth - all data flows through it
 - The GitHub Action normalizes headers flexibly (aliases like "TYPE" -> "CATEGORY", "NAME" -> "TITLE", etc.)
 - Images must be public direct URLs (blocked hosts: Google Drive, Dropbox, OneDrive, iCloud, Mega, Facebook, localhost)
+
+## Design standard (adopted 2026-12-11)
+
+- PnPTOOLS adopts the Gonzhome PnP Design Standard (portfolio root
+  `DESIGN-STANDARD.md`; reference implementation `card_extractor/`). The
+  stylesheet previously used an older token generation (`--line`/`--line-strong`,
+  `#1769ff` accent, violet, translucent surfaces with panel blur, hover-lift,
+  580–730 font weights); it now carries the canonical denim-blue token block
+  verbatim (light + dark) with one site addition: `--image-bg` (card/featured
+  image placeholder backdrop, both themes).
+- De-glass: `--line`→`--panel-border`, `--line-strong`→`--border-strong`,
+  `--shadow-menu`→`--shadow-card`. Content surfaces (top-nav, controls, cards,
+  submit panel, footer) are opaque; blur survives only on the sticky hero
+  header and the related-sites dropdown (the family-allowed places). The
+  decorative body gradient grid is removed; body background is flat `--bg`.
+- No hover-lift anywhere (cards, nav links, tags, buttons, theme toggle,
+  related-sites rows); hover = border/color/background. Card and featured
+  image zoom-on-hover removed. Gradients → flat `--accent-solid` (submit
+  link, buttons, active tag, active dot, brand mark). The featured-overlay
+  dark scrim over images stays — it is functional text contrast, not
+  decoration.
+- Typography: weights limited to 400/500/600/700; hero h1 tracking -0.025em;
+  result-count readout (`.meta p`) uses `--mono`; `text-wrap: balance`
+  headings. No eyebrow text anywhere (the hidden `.eyebrow` markup was
+  removed from all 8 pages — family pattern: plain headings).
+- All 8 pages share the structure: skip link → `#main-content` (with
+  `scroll-margin-top`), `site-ui.js` builds the branded header (move hero
+  children into `.brand-copy`, related-sites menu, theme toggle).
+- Stale-CSS resilience: every SVG injected by `site-ui.js` carries intrinsic
+  `width`/`height` attributes (grid 18, chevron 14, theme icons 20, brand
+  mark 25) plus `fill`/`stroke` fallbacks. Keep them when editing the icon
+  templates — unsized SVGs render as huge shapes without CSS.
+- Accessibility: forced-colors outline fallback, `touch-action:
+  manipulation` on controls, safe-area insets on the sticky header and
+  footer, 44px targets (the `pointer: coarse` block already existed).
+- Stylesheet + `site-ui.js` links are versioned (`?v=20261211`); bump both
+  when tokens or markup structure change together. `app.js` is unchanged by
+  the adoption and keeps its own version.
 
 ## Registry & provenance rule (portfolio-wide)
 

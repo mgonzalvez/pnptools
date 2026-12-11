@@ -49,7 +49,7 @@
   ];
 
   const gridIcon = `
-    <svg class="related-sites-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <svg class="related-sites-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <rect x="3" y="3" width="7" height="7" rx="2"></rect>
       <rect x="14" y="3" width="7" height="7" rx="2"></rect>
       <rect x="3" y="14" width="7" height="7" rx="2"></rect>
@@ -58,19 +58,19 @@
   `;
 
   const chevronIcon = `
-    <svg class="related-sites-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <svg class="related-sites-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   `;
 
   const moonIcon = `
-    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2z" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   `;
 
   const sunIcon = `
-    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <circle cx="12" cy="12" r="3.5"></circle>
       <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3l1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3l1.42-1.42" stroke-linecap="round"></path>
     </svg>
@@ -100,7 +100,7 @@
     brandMark.className = "brand-mark";
     brandMark.setAttribute("aria-hidden", "true");
     brandMark.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none">
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3v-12Z"></path>
         <path d="M8 8h8M8 12h6M8 16h4" stroke-linecap="round"></path>
         <path d="M16.5 3v4M14.5 5h4" stroke-linecap="round"></path>
