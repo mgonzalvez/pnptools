@@ -36,16 +36,21 @@
 
   applyTheme(getSavedTheme() || (systemTheme.matches ? "dark" : "light"));
 
+  // Canonical family list per Martin (2027-01-01): gonzhome, pnpfinder, launchpad,
+  // pnpdaily, ai-sniffer, pnptools, formatter, extractor, prototyper, tokenmaker,
+  // dicemaker, boardsplitter — minus this site (pnptools) itself.
   const relatedSites = [
     ["Gonzhome", "https://gonzhome.us"],
     ["PnPFinder", "https://pnpfinder.com"],
-    ["PnP Daily", "https://pnpdaily.gonzhome.us"],
     ["PnP Launchpad", "https://launchpad.gonzhome.us"],
-    ["BoardSplitter", "https://boardsplitter.gonzhome.us"],
+    ["PnP Daily", "https://pnpdaily.gonzhome.us"],
+    ["AI Game Sniffer", "https://ai-sniffer.gonzhome.us"],
     ["Card Formatter", "https://formatter.gonzhome.us"],
     ["Card Extractor", "https://extractor.gonzhome.us"],
     ["Card Prototyper", "https://prototyper.gonzhome.us"],
-    ["Geeklist Generator", "https://geeklist.gonzhome.us"]
+    ["TokenMaker", "https://tokenmaker.gonzhome.us"],
+    ["DiceMaker", "https://dicemaker.gonzhome.us"],
+    ["BoardSplitter", "https://boardsplitter.gonzhome.us"]
   ];
 
   const gridIcon = `
